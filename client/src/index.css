@@ -1,0 +1,77 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Visible focus ring everywhere (§3.2): ≥3:1, never removed. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-focus));
+    outline-offset: 2px;
+  }
+  /* Reduced motion (§3.2, §4.5): collapse transitions to instant. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* thin scrollbar for trays */
+  .scroll-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: #c9a876;
+    border-radius: 4px;
+  }
+}
+
+/* Timeline slider */
+.ecotank-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7fb5c9, #2e5f74);
+  outline: none;
+}
+.ecotank-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4f1e8;
+  border: 3px solid #2e5f74;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.ecotank-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4f1e8;
+  border: 3px solid #2e5f74;
+  cursor: pointer;
+}

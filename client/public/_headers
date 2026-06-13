@@ -1,0 +1,10 @@
+// Cloudflare Pages edge headers (spec §3.3 A05). Strict CSP, HSTS, nosniff,
+// referrer policy. connect-src allows self + the API origin (SSE for AI streams).
+// No inline scripts — Vite emits hashed module scripts only.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.ecotank.app; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
+  Strict-Transport-Security: max-age=15552000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), camera=(), microphone=()

@@ -1,0 +1,37 @@
+# Fly.io config (spec §2.1, §2.7). Region near users (Dublin → ams/lhr); scale to
+# 2 machines for HA in prod. Secrets (ANTHROPIC_API_KEY, JWT_SECRET, DATABASE_URL,
+# VOYAGE_API_KEY) are set via `fly secrets set`, never committed.
+app = "ecotank-prod"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8787"
+  HOST = "0.0.0.0"
+  NODE_ENV = "production"
+  CORS_ORIGINS = "https://ecotank.app"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 2
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[http_service.checks]]
+  interval = "15s"
+  timeout = "3s"
+  grace_period = "10s"
+  method = "GET"
+  path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

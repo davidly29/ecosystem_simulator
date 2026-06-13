@@ -1,0 +1,42 @@
+:root {
+  --color-paper: 244 241 232; /* #F4F1E8 */
+  --color-surface: 255 255 255; /* #FFFFFF */
+  --color-ink: 33 48 42; /* #21302A */
+  --color-ink-muted: 78 95 87; /* #4E5F57 */
+  --color-water-500: 46 111 135; /* #2E6F87 */
+  --color-water-300: 127 181 201; /* #7FB5C9 */
+  --color-water-700: 28 72 88; /* #1C4858 */
+  --color-leaf-500: 63 122 58; /* #3F7A3A */
+  --color-leaf-300: 143 188 143; /* #8FBC8F */
+  --color-earth-500: 139 111 71; /* #8B6F47 */
+  --color-danger: 178 58 46; /* #B23A2E */
+  --color-warn: 154 102 26; /* #9A661A */
+  --color-focus: 28 72 88; /* #1C4858 */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

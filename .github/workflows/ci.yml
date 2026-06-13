@@ -1,0 +1,65 @@
+# CI/CD pipeline (spec §2.7). Every gate blocks promotion; promotion to prod is a
+# manual tagged step (not in this file). Mirrors the §3 non-negotiable standards.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run build --workspace shared
+      - run: npm run typecheck
+      - run: npm run lint --workspace client
+
+  unit:
+    # Vitest over engine, sim, schemas — the product's correctness (§3.4).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run build --workspace shared
+      - run: npm run test --workspace shared
+      - run: npm run test --workspace client
+
+  build:
+    # Build + bundle-budget: fail if any interactive route chunk > 400KB gz (§3.1).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run build:client
+      - run: npm run build --workspace server
+      - run: npm run size --workspace client
+
+  a11y-perf-e2e:
+    # axe-core (§3.2) + Lighthouse CI (§3.1) + Playwright happy paths (§3.4),
+    # against a locally-served production build. AI is mocked (deterministic).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm ci
+      - run: npm run build:client
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run e2e --workspace client
+      - run: npm run lighthouse --workspace client
